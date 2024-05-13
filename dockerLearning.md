@@ -41,3 +41,29 @@ So, in essence, a Docker container is a portable, self-sufficient environment fo
 
 
 
+comands-- (run these comands in terminal of your pc, not in the root termial inside an container)
+docker container ls -- ➡️ show docker running containers
+docker container ls -a  show all docker containers including closed containers
+docker images   show images
+docker start container_name started that container
+docker stop container_name stopped that container
+
+execute an command inside an container & then get back to your local terminal--
+docker exec determined_villani ls
+            (container_name) (command)
+attach the terminal to container & not wanted comeback to your local termial after executing an command--
+use---- -it 
+docker exec -it determined_villani bash
+or
+docker exec -it determined_villani sh
+(if your container running busybox)
+
+now run the commands-
+ls
+
+give container name--
+docker run -it --name my_container <image_name>
+
+docker run -itd --name spiderman --rm busybox
+an container will be run with a name spiderbox, with an busybox image, in detach mode.
+rm--them moment container stopped, it will be removed
