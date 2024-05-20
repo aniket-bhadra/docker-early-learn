@@ -67,3 +67,18 @@ docker run -it --name my_container <image_name>
 docker run -itd --name spiderman --rm busybox
 an container will be run with a name spiderbox, with an busybox image, in detach mode.
 rm--them moment container stopped, it will be removed
+
+
+
+port mapping--
+mapped the port inside the container---> to the port of my local machine-(basically expose the port inside an container)
+
+docker run -it -p 1025:1025 image_name
+                local       container
+                machine :   port
+                port      
+
+
+environment variables:
+if you required to pass some extra data using environment variables inside an container-
+docker run -it -p 1025:1025 -e key=value -e key=value image_name
