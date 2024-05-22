@@ -82,3 +82,27 @@ docker run -it -p 1025:1025 image_name
 environment variables:
 if you required to pass some extra data using environment variables inside an container-
 docker run -it -p 1025:1025 -e key=value -e key=value image_name
+
+
+
+
+
+
+in Dockerfile--
+1.first we select an base image (which can be any image--ubuntu,node, any image)
+
+while copying first source then destination
+COPY main.js index.js 
+
+whenever any one runs this image, this commands will be run at the end
+ENTRYPOINT [ "node", "main.js" ]
+
+after written all the configuartion in Dockerfile, then convert it into an image---
+then in console--(in the same folder where  Dockerfile is there)
+docker build -t <image_name> <Dockerfile path>
+docker build -t basic-nodejs .
+
+---now image build process started
+whatever configuartion ive provided, it will run all of them, and the final result converted into an image.
+
+
