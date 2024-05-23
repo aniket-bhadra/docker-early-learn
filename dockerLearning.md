@@ -106,3 +106,51 @@ docker build -t basic-nodejs .
 whatever configuartion ive provided, it will run all of them, and the final result converted into an image.
 
 
+publshing to hub--
+1.create an repo in the hub
+2.create an image with the same name of repo
+run--docker push <that_repo/image_name>
+
+
+docker compose--
+if i required to run multiple containers with differnt differnt images then ive to run --
+docker run -it -p 1025:1025 -e key=value -e key=value image_name
+multiple times, ---which is teadious process & also if we are working on a team, we need to know how many contianers i need to run and each time i need to ask the environment variables, ports, & other configuartion so to simplify this process--docker compose--
+
+docker compose--used when we required to run multiple containers--
+
+provide configuration in docker-compose.yml file
+this way--
+version: '3.8' #docker compose version
+
+services:
+  <any name you wanted>:
+    image: postgres  #come from hub.docker.com
+    (now for port mapping & env varibles)
+      ports:
+      -'5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: review
+      POSTGRES_PASSWORD: password
+
+  <one more service name>:
+    image: redis
+    ports:
+      - "6379:6379"
+
+
+then in console--(in the same folder where compose file is there)
+docker compose up
+
+--now all configuarted images will be pulled and running with the respecitve containers
+
+
+docker compose down  ---
+remove the stack of containers
+(but images will be there in locally)
+
+docker compose up -d  ---
+run the stack of containers in the background.
+after running that terminal gets back to pc's terminal
+
