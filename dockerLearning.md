@@ -41,6 +41,13 @@ So, in essence, a Docker container is a portable, self-sufficient environment fo
 
 
 
+# docker image vs docker container
+
+ When you run a Docker image, it becomes a container. A container is a runtime instance of an image.Without the image, there would be no container, as the image contains all the necessary components to create the environment you’ve designed.think of the Docker image as a recipe and the container as the dish made from that recipe. You can share the recipe (image) with others, and they can use it to make the dish (container) in their own kitchen (system).Remember, the container is a running entity that you can interact with, stop, start, move, or delete. The image is the static file that allows you to create these dynamic containers.
+ Sharing a Docker environment or containers is essentially done by sharing the Docker image. When you share a Docker image, others can use that image to create containers on their own systems, thereby replicating the environment you've set up. The image contains all the necessary components, configurations, and dependencies to create the container. So, in Docker terms, sharing the environment means sharing the image that can be used to instantiate containers.
+
+
+
 comands-- (run these comands in terminal of your pc, not in the root termial inside an container)
 docker container ls -- ➡️ show docker running containers
 docker container ls -a  show all docker containers including closed containers
@@ -65,12 +72,25 @@ give container name--
 docker run -it --name my_container <image_name>
 
 docker run -itd --name spiderman --rm busybox
-an container will be run with a name spiderbox, with an busybox image, in detach mode.
-rm--them moment container stopped, it will be removed
+an container will be run with a name spiderman, with an busybox image, in detach mode.
+rm--the moment container stopped, it will be removed
 
 
+### summary
+- exec: Use this when you want to *run a command* in an *already running container*.
+- run: Use this when you need to *start a new container* from an image.
 
-port mapping--
+The it flag is typically used with both exec and run when you want an *interactive terminal. The d flag is used with run to start the container in **detached mode*.
+
+- start: Use this command to *start an existing container* that is currently stopped.
+- stop: Use this command to *stop a running container*.
+
+
+- *Interactive Terminal*: Attaching your local terminal to the container's terminal, allowing you to interact with it directly.
+- *Detached Mode*: Running a command in the container without attaching to it, which lets you return to your local terminal immediately.
+
+
+### port mapping--
 mapped the port inside the container---> to the port of my local machine-(basically expose the port inside an container)
 
 docker run -it -p 1025:1025 image_name
@@ -78,7 +98,7 @@ docker run -it -p 1025:1025 image_name
                 machine :   port
                 port      
 
-
+### environment varibels
 environment variables:
 if you required to pass some extra data using environment variables inside an container-
 docker run -it -p 1025:1025 -e key=value -e key=value image_name
@@ -86,16 +106,16 @@ docker run -it -p 1025:1025 -e key=value -e key=value image_name
 
 
 
-
+# Dockerize a web application
 
 in Dockerfile--
-1.first we select an base image (which can be any image--ubuntu,node, any image)
+1. first we select an base image (which can be any image--ubuntu,node, any image)
 
-while copying first source then destination
-COPY main.js index.js 
+2. while copying first source then destination ➡️
+``` COPY main.js index.js ``` 
 
-whenever any one runs this image, this commands will be run at the end
-ENTRYPOINT [ "node", "main.js" ]
+3. whenever any one runs this image, this commands will be run at the end
+``` ENTRYPOINT [ "node", "main.js" ] ```
 
 after written all the configuartion in Dockerfile, then convert it into an image---
 then in console--(in the same folder where  Dockerfile is there)
@@ -106,7 +126,7 @@ docker build -t basic-nodejs .
 whatever configuartion ive provided, it will run all of them, and the final result converted into an image.
 
 
-publshing to hub--
+### publshing to hub--
 1.create an repo in the hub
 2.create an image with the same name of repo
 run--docker push <that_repo/image_name>
