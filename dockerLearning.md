@@ -127,6 +127,9 @@ whatever configuartion ive provided, it will run all of them, and the final resu
 
 
 ### publshing to hub--
+.
+
+....................................................
 1.create an repo in the hub
 2.create an image with the same name of repo
 run--docker push <that_repo/image_name>
