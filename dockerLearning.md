@@ -285,3 +285,32 @@ difference between this 2--
 in bridge network we need port mapping, need to expose the ports
 in host networking we dont need to expose the ports,automatically the image running port is avilable to us, because host machine & docker container are in the same network.
 
+
+
+summary: ✅✅✅✅✅✅✅✅
+
+In the case of the default bridge or user-defined bridge network, when containers want to access the internet, they first send data to their own network namespace. This data then goes to the container's virtual NIC, which is connected to the Docker bridge network. From the bridge, the data goes to the host PC’s network stack, which is connected to the physical NIC. The physical NIC then sends this data to the router, which sends it out to the internet.
+
+In the case of host mode networking, when a container wants to access the internet, it sends data to its network namespace. However, since in host mode the container shares the same network namespace as the host, the data goes directly to the host PC’s network stack, which is connected to the physical NIC. The physical NIC sends this data to the router, which then sends it out to the internet.
+
+note: while multiple containers can communicate with each other when they’re connected to the same network, they do not share same network namespace. Each container’s network resources are still isolated within its own network namespace.
+but When a Docker container is run in host mode, it shares the same network namespace as the host machine.This means:It has the same IP address,same set of ports,same routing table as the host.
+
+none driver
+docker run -it --network=none busybox
+--container created from this command does not have any internet connection.
+
+custom bridge network
+to create--
+docker network create milkyway
+                        (network name)
+
+1. **Create User-Defined Bridge**: When you create a user-defined bridge network (let's call it "milkyway"), Docker sets up a new network that containers can connect to, just like the default bridge network.
+
+2. **Create Container**: When you create a new Docker container, Docker automatically creates a virtual NIC for that container, just like it does for containers on the default bridge network.
+
+3. **Connect to User-Defined Bridge**: If you specify that the container should connect to the "milkyway" network (using the `--network=milkyway` option when you run the container), Docker connects the container's virtual NIC to the "milkyway" bridge instead of the default bridge.
+
+4. **Network Functionality**: The container can now communicate with other containers connected to the "milkyway" network, and it can access the internet (or other networks) through the bridge, just like it would if it were connected to the default bridge network.
+
+So, apart from the fact that the container is connected to a different network, the functionality is indeed the same as with the default bridge network. The container's virtual NIC sends and receives data via the "milkyway" bridge, and the bridge forwards this data to the appropriate destination (either another container on the "milkyway" network, the host machine, or the physical NIC for transmission to the internet).
