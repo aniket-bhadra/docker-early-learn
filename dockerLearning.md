@@ -314,3 +314,24 @@ docker network create milkyway
 4. **Network Functionality**: The container can now communicate with other containers connected to the "milkyway" network, and it can access the internet (or other networks) through the bridge, just like it would if it were connected to the default bridge network.
 
 So, apart from the fact that the container is connected to a different network, the functionality is indeed the same as with the default bridge network. The container's virtual NIC sends and receives data via the "milkyway" bridge, and the bridge forwards this data to the appropriate destination (either another container on the "milkyway" network, the host machine, or the physical NIC for transmission to the internet).
+
+
+Differences between user-defined bridges and the default bridge--
+--User-defined bridges provide automatic DNS resolution between containers.
+
+--User-defined bridges provide better isolation.
+
+All containers without a --network specified, are attached to the default bridge network. This can be a risk, as unrelated stacks/services/containers are then able to communicate.
+
+Using a user-defined network provides a scoped network in which only containers attached to that network are able to communicate.
+
+
+
+--With user-defined networks, you have the flexibility to attach and detach containers on the fly without needing to stop or restart them. This is particularly useful when you want to dynamically modify the network configuration of running containers.
+
+However, for the default bridge network, Docker does not provide the same level of flexibility. If you want to connect a container to the default bridge network or disconnect it, you would need to stop the container and then recreate it with the desired network options.
+
+connect/disconnect the thor container to milkyway--user defined network
+
+docker network connect milkyway thor
+docker network disconnect milkyway thor
